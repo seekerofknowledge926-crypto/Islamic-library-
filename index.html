@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maktabah — Islamic Library</title>
+  <meta name="description" content="A curated digital library of Aqeedah, Tafseer, Hadith, Fiqh, Seerah and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #1c2b26;
+      --muted: #66746c;
+      --cream: #f7f1e5;
+      --paper: #fffdf7;
+      --green: #1f3d33;
+      --green-deep: #122a22;
+      --gold: #b8925a;
+      --line: rgba(28, 43, 38, 0.14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(184, 146, 90, 0.13), transparent 38%),
+        radial-gradient(circle at 82% 55%, rgba(31, 61, 51, 0.09), transparent 45%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem clamp(1.25rem, 5vw, 5rem);
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 241, 229, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 400;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      padding: clamp(4.5rem, 11vw, 9rem) clamp(1.25rem, 5vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+      text-align: center;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      margin: 0;
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 920px;
+      margin: 1.15rem auto 1.1rem;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 9vw, 7.2rem);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 em {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .hero .lede {
+      max-width: 570px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-rule {
+      width: 56px;
+      height: 1px;
+      margin: 2.2rem auto 0;
+      background: var(--gold);
+    }
+
+    .library {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 5rem) clamp(5rem, 10vw, 8rem);
+    }
+
+    .library-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .library h2 {
+      margin: 0.45rem 0 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: min(100%, 320px);
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.65);
+    }
+
+    .search-wrap svg {
+      flex: 0 0 auto;
+      color: var(--muted);
+    }
+
+    .search-wrap input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+
+    .search-wrap input::placeholder {
+      color: #8a958f;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.7rem 0 2.8rem;
+    }
+
+    .filter {
+      padding: 0.52rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .filter.active {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: clamp(1.7rem, 3.5vw, 3rem) clamp(1.2rem, 2.8vw, 2.5rem);
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-decoration: none;
+      transition: transform 0.35s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .cover {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      border-radius: 3px 9px 9px 3px;
+      background: var(--green-deep);
+      box-shadow:
+        0 18px 38px rgba(18, 42, 34, 0.19),
+        inset -7px 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 4;
+      width: 9px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.34), transparent);
+      pointer-events: none;
+    }
+
+    .cover img {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.35rem 1.25rem 1.3rem 1.5rem;
+      color: #f7f1e5;
+      text-align: center;
+      background:
+        linear-gradient(145deg, rgba(184, 146, 90, 0.14), transparent 45%),
+        linear-gradient(155deg, #2a4d40, #13291f 72%);
+    }
+
+    .cover-fallback::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(247, 241, 229, 0.18);
+      pointer-events: none;
+    }
+
+    .cover-arabic {
+      position: relative;
+      z-index: 1;
+      color: rgba(247, 241, 229, 0.5);
+      font-family: var(--serif);
+      font-size: 1.1rem;
+    }
+
+    .cover-title {
+      position: relative;
+      z-index: 1;
+      max-width: 92%;
+      margin: auto;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .cover-author {
+      position: relative;
+      z-index: 1;
+      color: rgba(247, 241, 229, 0.66);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .book-info {
+      padding: 0 0.15rem;
+    }
+
+    .tag {
+      color: var(--gold);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .book-info h3 {
+      margin: 0.42rem 0 0.2rem;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .book-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.7rem;
+      color: var(--green);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: all 0.25s ease;
+    }
+
+    .book-card:hover .open-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty {
+      padding: 4rem 1rem;
+      color: var(--muted);
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .about {
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem);
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .about-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about h2 {
+      margin: 0.7rem 0 1rem;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .about p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: rgba(247, 241, 229, 0.72);
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem clamp(1.25rem, 5vw, 5rem);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 720px) {
+      .site-nav {
+        gap: 0.9rem;
+        font-size: 0.66rem;
+      }
+
+      .library-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .search-wrap {
+        width: 100%;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1rem;
+      }
+
+      .book-info h3 {
+        font-size: 1.15rem;
+      }
+
+      .open-link {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">Maktabah <span>مكتبة</span></a>
+    <nav class="site-nav">
+      <a href="#library">Library</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A digital library</p>
+      <h1>Knowledge, <em>beautifully</em> arranged.</h1>
+      <p class="lede">
+        Aqeedah, Tafseer, Hadith, Fiqh, Seerah and more. Browse the shelves,
+        open a cover, and begin reading.
+      </p>
+      <div class="hero-rule"></div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="library-top">
+        <div>
+          <p class="section-kicker">The collection</p>
+          <h2>Browse the shelves</h2>
+        </div>
+
+        <label class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Search by title, author, category..." aria-label="Search books" />
+        </label>
+      </div>
+
+      <div class="filters" id="filters" aria-label="Filter by category"></div>
+      <div class="grid" id="bookGrid"></div>
+      <p class="empty" id="emptyState" hidden>No books found. Try another search.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <p class="eyebrow">About the library</p>
+        <h2>A shelf for every seeker.</h2>
+        <p>
+          This library brings together beneficial works across the Islamic sciences.
+          Every book opens directly in Google Drive, so the collection stays easy to
+          update and simple to share.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Maktabah — Islamic Library</span>
+    <span>Built for the benefit of readers.</span>
+  </footer>
+
+  <script>
+    /* ============================================================
+       EDIT ONLY THIS SECTION
+       Replace the sample titles, authors, categories and Drive links.
+       ============================================================ */
+
+    const books = [
+      {
+        title: "Kitab at-Tawheed",
+        author: "Muhammad ibn Abdul-Wahhab",
+        category: "Aqeedah",
+        cover: "", // Example: "images/kitab-at-tawheed.jpg"
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Al-Aqeedah al-Wasitiyyah",
+        author: "Ibn Taymiyyah",
+        category: "Aqeedah",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Tafsir Ibn Kathir",
+        author: "Ibn Kathir",
+        category: "Tafseer",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Tafsir as-Sa'di",
+        author: "Abdur-Rahman as-Sa'di",
+        category: "Tafseer",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Riyad as-Salihin",
+        author: "Imam an-Nawawi",
+        category: "Hadith",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Bulugh al-Maram",
+        author: "Ibn Hajar al-Asqalani",
+        category: "Hadith",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Fiqh as-Sunnah",
+        author: "Sayyid Sabiq",
+        category: "Fiqh",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "The Sealed Nectar",
+        author: "Safiur Rahman Mubarakpuri",
+        category: "Seerah",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      },
+      {
+        title: "Al-Arba'in an-Nawawiyyah",
+        author: "Imam an-Nawawi",
+        category: "Hadith",
+        cover: "",
+        drive: "https://drive.google.com/file/d/PASTE_FILE_ID/view"
+      }
+    ];
+
+    /* ============================================================
+       DO NOT EDIT BELOW UNLESS YOU WANT TO CHANGE THE FUNCTIONALITY
+       ============================================================ */
+
+    const grid = document.getElementById("bookGrid");
+    const filtersEl = document.getElementById("filters");
+    const searchInput = document.getElementById("search");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeCategory = "All";
+
+    const categories = ["All", ...new Set(books.map((book) => book.category))];
+
+    filtersEl.innerHTML = categories
+      .map(
+        (category) => `
+          <button
+            class="filter ${category === "All" ? "active" : ""}"
+            data-category="${escapeHTML(category)}"
+            type="button"
+          >
+            ${escapeHTML(category)}
+          </button>
+        `
+      )
+      .join("");
+
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, (character) => {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        };
+        return entities[character];
+      });
+    }
+
+    function coverMarkup(book) {
+      const image = book.cover
+        ? `<img
+             src="${book.cover}"
+             alt="Cover of ${escapeHTML(book.title)}"
+             loading="lazy"
+             onerror="this.remove()"
+           />`
+        : "";
+
+      return `
+        <div class="cover">
+          <div class="cover-fallback">
+            <span class="cover-arabic">كتب</span>
+            <span class="cover-title">${escapeHTML(book.title)}</span>
+            <span class="cover-author">${escapeHTML(book.author)}</span>
+          </div>
+          ${image}
+        </div>
+      `;
+    }
+
+    function renderBooks() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const matches = books.filter((book) => {
+        const inCategory =
+          activeCategory === "All" || book.category === activeCategory;
+
+        const searchableText =
+          `${book.title} ${book.author} ${book.category}`.toLowerCase();
+
+        return inCategory && searchableText.includes(query);
+      });
+
+      grid.innerHTML = matches
+        .map(
+          (book) => `
+            <a
+              class="book-card"
+              href="${book.drive}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open ${escapeHTML(book.title)} in Google Drive"
+            >
+              ${coverMarkup(book)}
+              <div class="book-info">
+                <span class="tag">${escapeHTML(book.category)}</span>
+                <h3>${escapeHTML(book.title)}</h3>
+                <p>${escapeHTML(book.author)}</p>
+                <span class="open-link">Open in Drive <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          `
+        )
+        .join("");
+
+      emptyState.hidden = matches.length > 0;
+    }
+
+    filtersEl.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter");
+      if (!button) return;
+
+      activeCategory = button.dataset.category;
+
+      document.querySelectorAll(".filter").forEach((filterButton) => {
+        filterButton.classList.toggle("active", filterButton === button);
+      });
+
+      renderBooks();
+    });
+
+    searchInput.addEventListener("input", renderBooks);
+
+    renderBooks();
+  </script>
+</body>
+</html>
